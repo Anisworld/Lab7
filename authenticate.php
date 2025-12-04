@@ -4,11 +4,9 @@ include 'database.php';
 include 'user.php';
 
 if (isset($_POST['submit']) && ($_SERVER['REQUEST_METHOD'] == 'POST')) {
-    // Create database connection
     $database = new Database();
     $db = $database->getConnection();
 
-    // Sanitize inputs using mysqli_real_escape_string
     $matric = $db->real_escape_string($_POST['matric']);
     $password = $db->real_escape_string($_POST['password']);
 
@@ -26,7 +24,6 @@ if (isset($_POST['submit']) && ($_SERVER['REQUEST_METHOD'] == 'POST')) {
             $_SESSION['user_role'] = $userDetails['role'];
             $_SESSION['login_success'] = 'Login successful! Welcome back.';
             
-            // Redirect to read page
             header('Location: read.php');
             exit();
         } else {

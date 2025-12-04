@@ -7,7 +7,6 @@ class Database
     private $password = ""; 
     public $conn;
 
-    // Method to get the database connection
     public function getConnection()
     {
         $this->conn = new mysqli($this->host, $this->username, $this->password, $this->db_name);
