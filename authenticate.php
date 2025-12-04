@@ -1,7 +1,7 @@
 <?php
-
-include 'Database.php';
-include 'User.php';
+session_start();
+include 'database.php';
+include 'user.php';
 
 if (isset($_POST['submit']) && ($_SERVER['REQUEST_METHOD'] == 'POST')) {
     // Create database connection
@@ -19,11 +19,26 @@ if (isset($_POST['submit']) && ($_SERVER['REQUEST_METHOD'] == 'POST')) {
 
         // Check if user exists and verify password
         if ($userDetails && password_verify($password, $userDetails['password'])) {
-            echo 'Login Successful';
+            // Set session variables
+            $_SESSION['logged_in'] = true;
+            $_SESSION['user_matric'] = $userDetails['matric'];
+            $_SESSION['user_name'] = $userDetails['name'];
+            $_SESSION['user_role'] = $userDetails['role'];
+            $_SESSION['login_success'] = 'Login successful! Welcome back.';
+            
+            // Redirect to read page
+            header('Location: read.php');
+            exit();
         } else {
-            echo 'Login Failed';
+            // Set error message and redirect back to login
+            $_SESSION['login_error'] = 'Invalid matric number or password. Please try again.';
+            header('Location: login.php');
+            exit();
         }
     } else {
-        echo 'Please fill in all required fields.';
+        $_SESSION['login_error'] = 'Please fill in all required fields.';
+        header('Location: login.php');
+        exit();
     }
 }
+?>
