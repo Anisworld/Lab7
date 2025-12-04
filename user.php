@@ -2,8 +2,6 @@
 class User
 {
     private $conn;
-
-    // Constructor to initialize the database connection
     public function __construct($db)
     {
         $this->conn = $db;
@@ -60,7 +58,7 @@ class User
         }
     }
 
-    // Update a user's information
+    // Update user's information
     public function updateUser($matric, $name, $role)
     {
         $sql = "UPDATE users SET name = ?, role = ? WHERE matric = ?";
@@ -82,7 +80,7 @@ class User
         }
     }
 
-    // Delete a user by matric
+    // Delete user by matric
     public function deleteUser($matric)
     {
         $sql = "DELETE FROM users WHERE matric = ?";

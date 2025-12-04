@@ -12,10 +12,7 @@ include 'user.php';
 
 // Check if the form has been submitted
 if ($_SERVER["REQUEST_METHOD"] == "GET") {
-    // Retrieve the matric value from the GET request
     $matric = $_GET['matric'];
-
-    // Process the update using the matric value
     $database = new Database();
     $db = $database->getConnection();
 
@@ -35,9 +32,7 @@ if ($_SERVER["REQUEST_METHOD"] == "GET") {
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Update User</title>
-        <!-- Bootstrap CSS -->
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-        <!-- Font Awesome -->
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
         <style>
             body {
@@ -45,66 +40,18 @@ if ($_SERVER["REQUEST_METHOD"] == "GET") {
                 min-height: 100vh;
                 padding: 20px;
                 font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            }
-            
+            }            
             .update-container {
                 max-width: 900px;
                 margin: 0 auto;
             }
-            
-            .page-header {
-                background: white;
-                border-radius: 15px;
-                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-                padding: 25px 30px;
-                margin-bottom: 25px;
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-            }
-            
-            .page-title {
-                display: flex;
-                align-items: center;
-                gap: 15px;
-                margin: 0;
-            }
-            
-            .page-title i {
-                font-size: 32px;
-                color: #667eea;
-            }
-            
-            .page-title h1 {
-                margin: 0;
-                color: #333;
-                font-size: 28px;
-                font-weight: 600;
-            }
-            
-            .breadcrumb-custom {
-                background: transparent;
-                padding: 0;
-                margin: 0;
-                font-size: 14px;
-            }
-            
-            .breadcrumb-custom a {
-                color: #667eea;
-                text-decoration: none;
-            }
-            
-            .breadcrumb-custom a:hover {
-                text-decoration: underline;
-            }
-            
             .form-card {
+                margin-top: 40px;
                 background: white;
                 border-radius: 15px;
                 box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
                 padding: 40px;
             }
-            
             .form-section-title {
                 font-size: 20px;
                 font-weight: 600;
@@ -113,24 +60,19 @@ if ($_SERVER["REQUEST_METHOD"] == "GET") {
                 padding-bottom: 15px;
                 border-bottom: 2px solid #f0f0f0;
             }
-            
             .form-label {
                 font-weight: 600;
                 color: #555;
                 margin-bottom: 8px;
             }
-            
-            .form-control:focus,
-            .form-select:focus {
+            .form-control:focus,.form-select:focus {
                 border-color: #667eea;
                 box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
             }
-            
             .form-control:disabled {
                 background-color: #f8f9fa;
                 cursor: not-allowed;
             }
-            
             .btn-group-custom {
                 display: flex;
                 gap: 15px;
@@ -138,7 +80,6 @@ if ($_SERVER["REQUEST_METHOD"] == "GET") {
                 padding-top: 30px;
                 border-top: 2px solid #f0f0f0;
             }
-            
             .btn-update {
                 padding: 12px 30px;
                 background: #4CAF50;
@@ -148,13 +89,11 @@ if ($_SERVER["REQUEST_METHOD"] == "GET") {
                 border-radius: 8px;
                 transition: all 0.3s ease;
             }
-            
             .btn-update:hover {
                 background: #45a049;
                 transform: translateY(-2px);
                 box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
             }
-            
             .btn-cancel {
                 padding: 12px 30px;
                 background: #6c757d;
@@ -166,14 +105,12 @@ if ($_SERVER["REQUEST_METHOD"] == "GET") {
                 display: inline-block;
                 border: none;
             }
-            
             .btn-cancel:hover {
                 background: #5a6268;
                 transform: translateY(-2px);
                 box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3);
                 color: white;
             }
-            
             .info-badge {
                 display: inline-block;
                 padding: 8px 16px;
@@ -183,7 +120,6 @@ if ($_SERVER["REQUEST_METHOD"] == "GET") {
                 font-size: 14px;
                 font-weight: 600;
             }
-            
             .field-icon {
                 color: #667eea;
                 margin-right: 8px;
@@ -192,25 +128,6 @@ if ($_SERVER["REQUEST_METHOD"] == "GET") {
     </head>
     <body>
         <div class="update-container">
-            <!-- Page Header 
-            <div class="page-header">
-                <div class="page-title">
-                    <i class="fas fa-user-edit"></i>
-                    <div>
-                        <h1>Update User Information</h1>
-                        <nav aria-label="breadcrumb">
-                            <ol class="breadcrumb breadcrumb-custom">
-                                <li class="breadcrumb-item"><a href="read.php"><i class="fas fa-home me-1"></i>Home</a></li>
-                                <li class="breadcrumb-item active" aria-current="page">Update User</li>
-                            </ol>
-                        </nav>
-                    </div>
-                </div>
-                <div class="info-badge">
-                    <i class="fas fa-user me-2"></i><?php echo htmlspecialchars($_SESSION['user_name']); ?>
-                </div>
-            </div>
-            -->
             <!-- Form Card -->
             <div class="form-card">
                 <div class="form-section-title">
@@ -260,8 +177,6 @@ if ($_SERVER["REQUEST_METHOD"] == "GET") {
                 </form>
             </div>
         </div>
-        
-        <!-- Bootstrap JS -->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     </body>
     </html>

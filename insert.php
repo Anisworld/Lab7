@@ -3,7 +3,6 @@ session_start();
 include 'database.php';
 include 'user.php';
 
-// Create an instance of the Database class and get the connection
 $database = new Database();
 $db = $database->getConnection();
 
@@ -19,11 +18,8 @@ if ($existingUser) {
     header('Location: register_form.php');
     exit();
 }
-
-// Register the user using POST data
 $result = $user->createUser($_POST['matric'], $_POST['name'], $_POST['password'], $_POST['role']);
 
-// Close the connection
 $db->close();
 
 if ($result === true) {

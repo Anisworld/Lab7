@@ -14,14 +14,11 @@ if ($_SERVER["REQUEST_METHOD"] == "GET") {
     // Retrieve the matric value from the GET request
     $matric = $_GET['matric'];
 
-    // Create an instance of the Database class and get the connection
     $database = new Database();
     $db = $database->getConnection();
 
-    // Create an instance of the User class
     $user = new User($db);
     
-    // Get user details before deletion for the success message
     $userDetails = $user->getUser($matric);
     $userName = $userDetails ? $userDetails['name'] : 'User';
     
@@ -38,7 +35,6 @@ if ($_SERVER["REQUEST_METHOD"] == "GET") {
         $_SESSION['delete_error'] = "Failed to delete user. Please try again.";
     }
     
-    // Redirect back to read page
     header('Location: read.php');
     exit();
 }

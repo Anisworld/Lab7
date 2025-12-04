@@ -13,9 +13,7 @@ if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
-    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         body {
@@ -26,7 +24,6 @@ if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true) {
             justify-content: center;
             padding: 20px;
         }
-        
         .login-container {
             background: white;
             border-radius: 20px;
@@ -35,7 +32,6 @@ if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true) {
             width: 100%;
             max-width: 450px;
         }
-        
         .header {
             text-align: center;
             margin-bottom: 30px;
@@ -44,19 +40,16 @@ if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true) {
             font-weight: bold;
             letter-spacing: 1px;
         }
-        
         h1 {
             color: #333;
             text-align: center;
             margin-bottom: 30px;
             font-size: 28px;
         }
-        
         .form-control:focus {
             border-color: #667eea;
             box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
         }
-        
         .btn-login {
             width: 100%;
             padding: 12px;
@@ -66,34 +59,28 @@ if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true) {
             font-weight: 600;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
-        
         .btn-login:hover {
             transform: translateY(-2px);
             box-shadow: 0 7px 14px rgba(102, 126, 234, 0.4);
             background: linear-gradient(135deg, #5a6fd8 0%, #6a3f92 100%);
         }
-        
         .register-link {
             text-align: center;
             margin-top: 20px;
             color: #666;
         }
-        
         .register-link a {
             color: #667eea;
             text-decoration: none;
             font-weight: 600;
         }
-        
         .register-link a:hover {
             text-decoration: underline;
         }
-        
         .input-group-text {
             background-color: #f8f9fa;
             border-right: none;
         }
-        
         .form-control {
             border-left: none;
         }
@@ -101,8 +88,7 @@ if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true) {
 </head>
 <body>
     <div class="login-container">
-        <div class="header"> Login
-        </div>
+        <div class="header">Login</div>
         <?php if (isset($_SESSION['login_error'])): ?>
             <div class="alert alert-danger alert-dismissible fade show" role="alert">
                 <i class="fas fa-exclamation-circle me-2"></i>
@@ -124,7 +110,6 @@ if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true) {
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
         <?php endif; ?>
-        
         <form action="authenticate.php" method="post">
             <div class="mb-3">
                 <label for="matric" class="form-label">Matric Number</label>
@@ -132,19 +117,16 @@ if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true) {
                     <span class="input-group-text">
                         <i class="fas fa-id-card"></i>
                     </span>
-                    <input type="text" class="form-control" name="matric" id="matric" 
-                           placeholder="Enter your matric number" required>
+                    <input type="text" class="form-control" name="matric" id="matric" placeholder="Enter your matric number" required>
                 </div>
             </div>
-            
             <div class="mb-4">
                 <label for="password" class="form-label">Password</label>
                 <div class="input-group">
                     <span class="input-group-text">
                         <i class="fas fa-lock"></i>
                     </span>
-                    <input type="password" class="form-control" name="password" id="password" 
-                           placeholder="Enter your password" required>
+                    <input type="password" class="form-control" name="password" id="password" placeholder="Enter your password" required>
                 </div>
             </div>
             
@@ -152,13 +134,10 @@ if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true) {
                 <i class="fas fa-sign-in-alt me-2"></i>Login
             </button>
         </form>
-        
         <div class="register-link">
             Don't have an account? <a href="register_form.php">Register here</a>
         </div>
     </div>
-    
-    <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

@@ -16,14 +16,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $name = $_POST['name'];
     $role = $_POST['role'];
 
-    // Create an instance of the Database class and get the connection
     $database = new Database();
     $db = $database->getConnection();
 
     $user = new User($db);
     $result = $user->updateUser($matric, $name, $role);
 
-    // Close the connection
+    
     $db->close();
     
     // Set success or error message
@@ -32,8 +31,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     } else {
         $_SESSION['update_error'] = "Failed to update user information. Please try again.";
     }
-    
-    // Redirect back to read page
+ 
     header('Location: read.php');
     exit();
 }
